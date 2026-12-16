@@ -14,9 +14,9 @@ appraise "rails-7.2" do
 end
 
 appraise "rails-8.0" do
-  gem "railties", "~>8.0.2"
+  gem "railties", "~>8.0.0"
 end
 
-appraise "rails-8.0" do
-  gem "railties", "~>8.0.0"
+appraise "rails-8.1" do
+  gem "railties", "~>8.1.0"
 end

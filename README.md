@@ -1,4 +1,4 @@
-[![Ruby](https://github.com/codenoble/cache-crispies/actions/workflows/rspec.yml/badge.svg)](https://github.com/codenoble/cache-crispies/actions/workflows/rspec.yml) [![Codacy Badge](https://app.codacy.com/project/badge/Coverage/656eaf5139ce4a16a465676d8acc7eac)](https://app.codacy.com/gh/codenoble/cache-crispies/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage) [![Codacy Badge](https://app.codacy.com/project/badge/Grade/656eaf5139ce4a16a465676d8acc7eac)](https://app.codacy.com/gh/codenoble/cache-crispies/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![RSpec](https://github.com/nephroflow/cache-crispies/actions/workflows/rspec.yml/badge.svg?branch=v1.5.0-patched)](https://github.com/nephroflow/cache-crispies/actions/workflows/rspec.yml?query=branch%3Av1.5.0-patched)
 ==============
 
 Speedy Rails JSON serialization with built-in caching.
@@ -453,7 +453,7 @@ Feel free to contribute by opening a Pull Request. But before you do, please be 
 -   Run `bundle exec appraisal install` to update all of the appropriate gemfiles.
 -   Run `bundle exec appraisal rspec` to ensure all tests are passing.
 -   Check the `rspec` output around test coverage. Try to maintain `LOC (100.0%) covered`, if at all possible.
--   After pushing up your pull request, check the status from [CircleCI](https://circleci.com) and [Codacy](https://app.codacy.com/gh/codenoble/cache-crispies/dashboard) to ensure they pass.
+-   Check the RSpec workflow in GitHub Actions. Each Ruby and Rails combination publishes test and coverage reports for seven days.
 
 License
 -------
