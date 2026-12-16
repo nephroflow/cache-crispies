@@ -28,6 +28,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'base64', '~> 0.2'
   spec.add_development_dependency 'debug', '~> 1.10'
   spec.add_development_dependency 'mutex_m', '~> 0.3'
+  spec.add_development_dependency 'ostruct', '~> 0.6'
   spec.add_development_dependency 'rspec_junit_formatter', '~> 0.6'
   spec.add_development_dependency 'rspec', '~> 3.13.0'
   spec.add_development_dependency 'simplecov', '~> 0.22'
