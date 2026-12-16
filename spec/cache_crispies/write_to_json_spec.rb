@@ -1,6 +1,8 @@
+# frozen_string_literal: true
+
 require 'spec_helper'
 
-describe CacheCrispies::JsonBuilder do
+describe CacheCrispies::Base do
   # These example serializers are meant to show a variety of options,
   # configurations, and data types in order to really put the HashBuilder class
   # through the ringer.
@@ -24,7 +26,7 @@ describe CacheCrispies::JsonBuilder do
     end
   end
 
-  class CerealSerializerForJsonBuilder < CacheCrispies::Base
+  class CerealSerializerForJSON < CacheCrispies::Base
     serialize :uid, from: :id, to: String
     serialize :name, :company
     merge :itself, with: BuzzwordSerializer
@@ -79,12 +81,11 @@ describe CacheCrispies::JsonBuilder do
     )
   }
   let(:options) { { footnote_marker: '*' } }
-  let(:serializer) { CerealSerializerForJsonBuilder.new(model, options) }
-  let(:json_writer) { Oj::StringWriter.new(mode: :rails) }
-  subject { described_class.new(serializer) }
+  let(:serializer) { CerealSerializerForJSON.new(model, options) }
+  subject { serializer }
 
-  describe '#call' do
-    let(:recovered_hash) { Oj.compat_load(subject.call(json_writer).to_s, symbol_keys: true) }
+  describe '#write_to_json' do
+    let(:recovered_hash) { JSON.parse(subject.write_to_json, symbolize_names: true) }
 
     it 'correctly renders the hash' do
       expect(recovered_hash).to eq ({

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'spec_helper'
 require 'ostruct'
 
@@ -106,10 +108,10 @@ describe CacheCrispies::Base do
   end
 
   describe '#write_to_json' do
-    let(:recovered_hash) { Oj.compat_load(subject.write_to_json.to_s, symbol_keys: true) }
+    let(:recovered_hash) { JSON.parse(subject.write_to_json, symbolize_names: true) }
 
-    it 'serializes to an Oj::StringWriter' do
-      expect(subject.write_to_json).to be_kind_of(Oj::StringWriter)
+    it 'returns a JSON string' do
+      expect(subject.write_to_json).to be_kind_of(String)
 
       expect(recovered_hash).to eq(
         id: '42',
@@ -131,7 +133,7 @@ describe CacheCrispies::Base do
     context 'when nutrition_info is nil' do
       before { model.nutrition_info = nil }
 
-      it 'serializes to an Oj::StringWriter' do
+      it 'returns a JSON string' do
         expect(recovered_hash).to eq(
           id: '42',
           name: 'Cookie Crisp',

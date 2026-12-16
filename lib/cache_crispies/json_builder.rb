@@ -1,69 +1,45 @@
 # frozen_string_literal: true
 
 module CacheCrispies
-  # Builds out a JSON string directly with Oj::StringWriter
+  # The direct writer bypasses caching and retains empty nested objects.
   class JsonBuilder < HashBuilder
-    # Builds the JSON string with Oj::StringWriter
-    #
-    # @return [Oj::StringWriter]
-    def call(json_writer, flat: false)
-      if @serializer.model.nil?
-        json_writer.push_value(nil)
-        return
-      end
-
-      json_writer.push_object unless flat
-
-      last_nesting = []
-
-      serializer.attributes_by_nesting.each do |nesting, attributes|
-        prefix_length = common_prefix_length(last_nesting, nesting)
-
-        (last_nesting.length - prefix_length).times do
-          json_writer.pop
-        end
-
-        nesting[prefix_length..-1].each do |key|
-          json_writer.push_object(key.to_s)
-        end
-
-        attributes.each do |attrib|
-          write_attribute(json_writer, attrib) if show?(attrib)
-        end
-
-        last_nesting = nesting
-      end
-
-      last_nesting.each do
-        json_writer.pop
-      end
-
-      json_writer.pop unless flat
-
-      json_writer
+    def self.collection(models, serializer, options)
+      models.map { |model| new(serializer.new(model, options)).call }
     end
 
-    protected
+    def call
+      return if serializer.model.nil?
 
-    def write_attribute(json_writer, attribute)
-      # TODO: rescue NoMethodErrors here with something more telling
-      attribute.write_to_json(
-        json_writer,
-        target_for(attribute),
-        serializer.options
-      )
+      hash = {}
+      serializer.attributes_by_nesting.each do |nesting, attributes|
+        target = nesting.reduce(hash) { |parent, key| parent[key] ||= {} }
+        attributes.each do |attribute|
+          next unless show?(attribute)
+
+          value = value_for(attribute)
+          if attribute.key
+            target[attribute.key] = value
+          else
+            target.merge!(value)
+          end
+        end
+      end
+      hash
     end
 
     private
 
-    def common_prefix_length(array1, array2)
-      shorter_length = [array1.length, array2.length].min
-
-      (0...shorter_length).each do |i|
-        return i if array1[i] != array2[i]
+    def value_for(attribute)
+      options = serializer.options
+      attribute.value_for(target_for(attribute), options) do |value|
+        nested = attribute.serializer
+        plan = Plan.new(nested, value, collection: attribute.collection, **options)
+        if attribute.key && plan.collection?
+          JsonBuilder.collection(value, nested, options)
+        else
+          JsonBuilder.new(nested.new(value, options)).call
+        end
       end
-
-      shorter_length
     end
   end
 end

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'spec_helper'
 
 describe CacheCrispies::Collection do
@@ -82,9 +84,9 @@ describe CacheCrispies::Collection do
   end
 
   describe '#write_to_json' do
-    let(:recovered_hash) { Oj.compat_load(subject.write_to_json.to_s, symbol_keys: true) }
+    let(:recovered_hash) { JSON.parse(subject.write_to_json, symbolize_names: true) }
 
-    it 'serializes to an Oj::StringWriter' do
+    it 'returns a JSON array' do
       expect(recovered_hash).to eq [{ name: name1 }, { name: name2 }]
     end
   end

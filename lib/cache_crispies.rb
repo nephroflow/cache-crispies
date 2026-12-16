@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'active_support/dependencies'
-require 'oj'
+require 'active_support/json'
 
 # The top level namespace module for the gem
 module CacheCrispies

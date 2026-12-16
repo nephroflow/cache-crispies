@@ -6,9 +6,6 @@ module CacheCrispies
   module Controller
     extend ActiveSupport::Concern
 
-    # The serialization mode that should be used with the oj gem
-    OJ_MODE = :rails
-
     # Renders the provided cacheable object to JSON using the provided
     # serializer
     #
@@ -59,7 +56,7 @@ module CacheCrispies
       json_hash = plan.wrap(serializer_json)
       json_hash[meta_key] = meta if meta.present?
 
-      render_hash = { json: Oj.dump(json_hash, mode: OJ_MODE) }
+      render_hash = { json: ActiveSupport::JSON.encode(json_hash) }
       render_hash[:status] = status if status
 
       render render_hash

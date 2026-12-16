@@ -43,16 +43,9 @@ module CacheCrispies
       HashBuilder.new(self).call
     end
 
-    # Renders the serializer instance to an Oj::StringWriter instance
-    #
-    # @return [Oj::StringWriter] an Oj::StringWriter instance with the
-    #   serialized content
-    def write_to_json(json_writer = nil)
-      json_writer ||= Oj::StringWriter.new(mode: :rails)
-
-      JsonBuilder.new(self).call(json_writer)
-
-      json_writer
+    # @return [String] the serialized JSON
+    def write_to_json
+      ActiveSupport::JSON.encode(JsonBuilder.new(self).call)
     end
 
     # Get or set whether or not this serializer class should allow caching of
